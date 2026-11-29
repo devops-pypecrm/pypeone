@@ -475,3 +475,21 @@ h1, h2 { font-weight: 650; } h3, h4, h5, h6 { font-weight: 600; } .btn { font-we
 .jr-lines path { stroke: #a1a1aa; } #jr-arrow path { stroke: #71717a; }
 .jr-card:not(:last-child)::after { border-left-color: #a1a1aa; }
 .lg.crm { background: #18181b; color: #f4f4f5; } .lg.erm { background: #d4d4d8; color: #27272a; } .lg.campus { background: #ececec; color: #3f3f46; }
+
+/* ============ Journey: colourful pastel steps on a unique grid + drifting-glow background ============ */
+.journey { position: relative; overflow: hidden; isolation: isolate; background: #fbfaf8; }
+.journey::before { content: ''; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(#ebe9e4 1px, transparent 1px), linear-gradient(90deg, #ebe9e4 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 85%); mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 85%); }
+.journey::after { content: ''; position: absolute; inset: -20%; z-index: -2; filter: blur(70px); opacity: .55; animation: jrglow 22s ease-in-out infinite alternate;
+  background: radial-gradient(28% 22% at 18% 22%, #cfe0ff, transparent 70%), radial-gradient(24% 20% at 82% 30%, #e3d9ff, transparent 70%), radial-gradient(26% 22% at 30% 70%, #cdf1e1, transparent 70%), radial-gradient(24% 20% at 78% 78%, #ffdcc6, transparent 70%), radial-gradient(22% 18% at 55% 50%, #fde9a8, transparent 70%); }
+@keyframes jrglow { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(3%, -2%) scale(1.05); } 100% { transform: translate(-3%, 2%) scale(1); } }
+.journey .wrap { position: relative; z-index: 1; }
+/* per-step pastel colours */
+.jr-card { --bg: #f1f1f0; --pill: #27272a; --ico: #3f3f46; background: var(--bg) !important; border: 1px solid rgba(255, 255, 255, .7); box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset; backdrop-filter: blur(6px); }
+.jr-card .jr-pill { background: var(--pill) !important; color: #fff !important; } .jr-card .jr-ico { background: #fff !important; color: var(--ico) !important; box-shadow: 0 4px 12px -6px var(--pill); }
+.jr-card.c0 { --bg: #e9f1ffd9; --pill: #3b6fd8; --ico: #2f5fc4; } .jr-card.c1 { --bg: #f0ebffd9; --pill: #6d4fd8; --ico: #5b3fc4; } .jr-card.c2 { --bg: #e4f6eed9; --pill: #1f9d6b; --ico: #17845a; }
+.jr-card.c3 { --bg: #fff0e4d9; --pill: #d9731f; --ico: #c0631a; } .jr-card.c4 { --bg: #ffebf1d9; --pill: #d9466f; --ico: #c23a61; } .jr-card.c5 { --bg: #e2f5f7d9; --pill: #138a9c; --ico: #117a8a; } .jr-card.c6 { --bg: #fdf4d6d9; --pill: #a07a12; --ico: #8a6a10; }
+.jr-card:hover { box-shadow: 0 22px 44px -26px var(--pill); }
+.jr-lines path { stroke: #9aa3b2; } #jr-arrow path { stroke: #6b7280; } .jr-card:not(:last-child)::after { border-left-color: #9aa3b2; }
+/* legend: one colour per product */
+.lg.crm { background: #3b6fd8; color: #fff; } .lg.erm { background: #ffd9bf; color: #7a3d0e; } .lg.campus { background: #c9eef2; color: #0d5c68; }
+@media (prefers-reduced-motion: reduce) { .journey::after { animation: none; } }
