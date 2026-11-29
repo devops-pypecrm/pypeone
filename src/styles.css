@@ -465,3 +465,13 @@ h1, h2 { font-weight: 650; } h3, h4, h5, h6 { font-weight: 600; } .btn { font-we
 .jr-card.c1, .jr-card.c3, .jr-card.c5 { justify-self: end; margin-left: 0; margin-right: 0; } .jr-card.c2 { margin-left: 10%; margin-right: 0; } .jr-card.c4 { margin-left: 4%; } .jr-card.c6 { margin-left: 14%; }
 .jr-card.c1 { margin-right: 6%; } .jr-card.c5 { margin-right: 10%; }
 .lg.campus { order: 1; } .lg.erm { order: 2; } .lg.crm { order: 3; }
+
+/* Journey section: neutral palette (no theme yellow) */
+.journey { background: #fafafa; }
+.jr-card, .jr-card.crm { background: #f1f1f0; }
+.jr-card:hover { box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .22); }
+.jr-card.crm .jr-pill { background: #18181b; color: #f4f4f5; } .jr-card.erm .jr-pill { background: #3f3f46; color: #f4f4f5; } .jr-card.campus .jr-pill { background: #71717a; color: #fafafa; }
+.jr-ico, .jr-card.crm .jr-ico { background: #fff; color: #3f3f46; }
+.jr-lines path { stroke: #a1a1aa; } #jr-arrow path { stroke: #71717a; }
+.jr-card:not(:last-child)::after { border-left-color: #a1a1aa; }
+.lg.crm { background: #18181b; color: #f4f4f5; } .lg.erm { background: #d4d4d8; color: #27272a; } .lg.campus { background: #ececec; color: #3f3f46; }
