@@ -8,7 +8,7 @@ import { Sparkles } from 'lucide-react';
  * 2. On scroll the headline lifts away, the card grows and the robot (no eyes) rises into it.
  * 3. The glowing eyes then fade in over the faceplate (a second, pixel-aligned layer) and mono labels scramble in.
  *
- * Performance: scroll writes transforms / opacity / clip-path straight to the DOM inside one rAF (no React state per
+ * Performance: scroll writes transforms / opacity straight to the DOM inside one rAF (no React state per
  * frame, no layout properties). React state only changes at the two label thresholds.
  */
 
@@ -43,9 +43,9 @@ function Scramble({ text, on }) {
 function Robot({ eyesRef }) {
   return (
     <div className="ais-robot">
-      <img className="ais-robot-base" src="/ai/robot-base.webp" alt="A Pype AI robot in a shirt and tie" width="935" height="820" decoding="async" />
+      <img className="ais-robot-base" src="/ai/robot-base.webp" alt="A Pype AI robot in a shirt and tie" width="1870" height="1640" decoding="async" />
       <div ref={eyesRef} className="ais-robot-eyes">
-        <img src="/ai/robot-eyes.webp" alt="" width="935" height="820" decoding="async" />
+        <img src="/ai/robot-eyes.webp" alt="" width="1870" height="1640" decoding="async" />
         <i style={{ left: '43.1%' }} /><i style={{ left: '58.3%' }} />
       </div>
     </div>
@@ -63,7 +63,7 @@ const LABELS = [
 ];
 
 export default function AiStage() {
-  const stage = useRef(null), sticky = useRef(null), intro = useRef(null), card = useRef(null), fig = useRef(null), eyes = useRef(null);
+  const stage = useRef(null), sticky = useRef(null), intro = useRef(null), card = useRef(null), bg = useRef(null), fig = useRef(null), eyes = useRef(null);
   const [p, setP] = useState(0);      // coarse progress, only updated when a threshold is crossed
 
   useEffect(() => {
@@ -80,7 +80,9 @@ export default function AiStage() {
       const out = range(pr, 0, 0.2), cardIn = range(pr, 0, 0.36), rise = range(pr, 0, 0.5), lit = range(pr, 0.54, 0.68);
       intro.current.style.transform = `translate3d(0, ${(-out * 140).toFixed(1)}px, 0)`;
       intro.current.style.opacity = (1 - out * 1.4).toFixed(3);
-      card.current.style.clipPath = `inset(${((1 - cardIn) * 60).toFixed(2)}% 0 0 0 round 28px)`;
+      // glow rises from below and fades in; no hard edge, it melts into the white above
+      bg.current.style.transform = `translate3d(0, ${((1 - cardIn) * 35).toFixed(2)}%, 0)`;
+      bg.current.style.opacity = (0.35 + cardIn * 0.65).toFixed(3);
       fig.current.style.transform = `translate3d(0, ${((1 - rise) * geo.h * 0.42).toFixed(1)}px, 0)`;
       eyes.current.style.opacity = lit.toFixed(3);
       const step = steps.filter((s) => pr > s).length;
@@ -117,7 +119,7 @@ export default function AiStage() {
         </div>
 
         <div ref={card} className="ais-card">
-          <div className="ais-card-bg" />
+          <div ref={bg} className="ais-card-bg" />
           {LABELS.filter((l) => l.big).map((l) => (
             <span key={l.t} className={`ais-label big ${l.wrap ? 'wrap' : ''} ${p > l.at ? 'on' : ''}`} style={{ left: l.x, top: l.y }}><Scramble text={l.t} on={p > l.at} /></span>
           ))}

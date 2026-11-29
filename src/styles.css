@@ -516,11 +516,11 @@ h1, h2 { font-weight: 650; } h3, h4, h5, h6 { font-weight: 600; } .btn { font-we
 .ais-btn.light { background: #f4f4f5; color: #18181b; } .ais-dark .ais-btn.light { background: #fff; }
 
 /* card: full size, revealed by a rising clip-path (paint only, no layout) */
-.ais-card { position: absolute; inset: 8px 20px; border-radius: 28px; overflow: hidden; isolation: isolate; clip-path: inset(100% 0 0 0 round 28px); will-change: clip-path; }
-.ais-card-bg { position: absolute; inset: 0; z-index: -1; background: radial-gradient(60% 55% at 50% 105%, #f8735d 0%, rgba(248, 115, 93, 0) 75%), radial-gradient(45% 50% at 8% 95%, #fb9a7c 0%, rgba(251, 154, 124, 0) 70%), radial-gradient(45% 50% at 95% 90%, #f98a77 0%, rgba(249, 138, 119, 0) 70%), linear-gradient(180deg, #fff 0%, #fdebe7 30%, #fbcfc5 70%, #f8ab9b 100%); }
+.ais-card { position: absolute; inset: 0; overflow: hidden; isolation: isolate; }
+.ais-card-bg { position: absolute; inset: 0; z-index: -1; will-change: transform, opacity; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 45%, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 45%, #000 78%, transparent 100%); background: radial-gradient(60% 55% at 50% 105%, #f8735d 0%, rgba(248, 115, 93, 0) 75%), radial-gradient(45% 50% at 8% 95%, #fb9a7c 0%, rgba(251, 154, 124, 0) 70%), radial-gradient(45% 50% at 95% 90%, #f98a77 0%, rgba(249, 138, 119, 0) 70%), linear-gradient(180deg, #fff 0%, #fdebe7 30%, #fbcfc5 70%, #f8ab9b 100%); }
 .ais-card-bg::after { content: ''; position: absolute; inset: 0; opacity: .22; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .2 0 0 0 0 .15 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .ais-fig { position: absolute; left: 50%; bottom: 0; width: var(--F); margin-left: calc(var(--F) * -.5); will-change: transform; z-index: 1; }
-.ais-robot { position: relative; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.ais-robot { position: relative; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, #000 82%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, #000 82%, transparent); mask-composite: intersect; }
 .ais-robot img { display: block; width: 100%; height: auto; }
 .ais-robot-eyes { position: absolute; inset: 0; opacity: 0; }
 /* soft amber halo behind each eye ring once awake (opacity-only pulse, cheap to animate) */
@@ -544,7 +544,7 @@ h1, h2 { font-weight: 650; } h3, h4, h5, h6 { font-weight: 600; } .btn { font-we
 @keyframes aisPulse { 50% { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5), 0 0 0 14px rgba(255, 255, 255, .08); } }
 
 /* dark panel sliding over the card */
-.ais-dark { position: relative; z-index: 2; margin: -6vh 20px 0; border-radius: 28px; background: #000; color: #e4e4e7; overflow: hidden; }
+.ais-dark { position: relative; z-index: 2; margin: 96px 20px 0; border-radius: 28px; background: #000; color: #e4e4e7; overflow: hidden; }
 .ais-head { position: relative; text-align: center; padding: 110px 20px 150px; }
 .ais-lockup { display: inline-flex; align-items: center; gap: 14px; font-size: 42px; font-weight: 700; letter-spacing: -.03em; color: #fff; }
 .ais-lockup-orb { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--ai-g); color: #fff; }
@@ -633,9 +633,8 @@ h1, h2 { font-weight: 650; } h3, h4, h5, h6 { font-weight: 600; } .btn { font-we
   .ais-label.big { left: auto !important; right: 6%; }
   .ais-stage { height: 280vh; }
   .ais-sticky { --F: min(calc(var(--ch) * 1.06), 150vw); }
-  .ais-card { inset: 8px 12px; }
   .ais-label.big { font-size: 22px; } .ais-label { font-size: 10px; } .ais-label.small { display: none; }
-  .ais-dark { margin: -6vh 12px 0; border-radius: 22px; }
+  .ais-dark { margin: 64px 12px 0; border-radius: 22px; }
   .ais-grid { grid-template-columns: 1fr; } .ais-cell { border-right: 0; min-height: 360px; }
 }
 @media (prefers-reduced-motion: reduce) {
