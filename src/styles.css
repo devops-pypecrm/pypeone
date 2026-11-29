@@ -493,3 +493,9 @@ h1, h2 { font-weight: 650; } h3, h4, h5, h6 { font-weight: 600; } .btn { font-we
 /* legend: one colour per product */
 .lg.crm { background: #3b6fd8; color: #fff; } .lg.erm { background: #ffd9bf; color: #7a3d0e; } .lg.campus { background: #c9eef2; color: #0d5c68; }
 @media (prefers-reduced-motion: reduce) { .journey::after { animation: none; } }
+
+/* Journey: vibrant versions of the same colour families */
+.jr-card.c0 { --bg: #dbe8ffe6; --pill: #2563eb; --ico: #1d4ed8; } .jr-card.c1 { --bg: #e9e0ffe6; --pill: #7c3aed; --ico: #6d28d9; } .jr-card.c2 { --bg: #d4f7e6e6; --pill: #10b981; --ico: #059669; }
+.jr-card.c3 { --bg: #ffe4cce6; --pill: #f97316; --ico: #ea580c; } .jr-card.c4 { --bg: #ffdbe7e6; --pill: #ec4899; --ico: #db2777; } .jr-card.c5 { --bg: #d2f4f8e6; --pill: #06b6d4; --ico: #0891b2; } .jr-card.c6 { --bg: #fff1c2e6; --pill: #eab308; --ico: #ca8a04; }
+.lg.crm { background: #2563eb; } .lg.erm { background: #fdba74; color: #7c2d12; } .lg.campus { background: #67e8f9; color: #164e63; }
+.journey::after { opacity: .7; }
