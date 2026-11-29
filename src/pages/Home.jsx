@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Play } from 'lucide-react';
-import AiWaves from '../components/AiWaves';
 import HeroSilk from '../components/HeroSilk';
 import Showcase from '../components/Showcase';
 import Journey from '../components/Journey';
+import AiSection from '../components/AiSection';
 import { LogoMark, Btn, Reveal, SectionHead, Tabs, Stats, CTA, Carousel, Photo } from '../components/ui';
 import AppMock from '../components/AppMock';
 import { PRODUCTS, SOLUTIONS, STATS, LIFECYCLE } from '../data/content';
@@ -20,31 +20,6 @@ const PERSONAS = [
 ];
 const FEATURED = ['sales-teams', 'multi-branch-businesses', 'schools', 'colleges-universities'];
 
-/** Home "Pype AI" teaser: copy on the left, animated dotted-particle waves + glass orb art on the right (canvas). */
-function AiTeaser() {
-  return (
-    <section className="section dark ai-teaser" aria-labelledby="ai-teaser-h">
-      <AiWaves />
-      <div className="wrap ai-teaser-in">
-        <div className="ai-teaser-copy">
-          <Reveal>
-            <span className="ai-pill">
-              <LogoMark light className="ai-pill-mark" />
-              Pype AI <i /> <em>Coming soon</em>
-            </span>
-          </Reveal>
-          <Reveal delay={0.05}><h2 id="ai-teaser-h">Ask. Decide. <span className="grad-text">Grow.</span></h2></Reveal>
-          <Reveal delay={0.1}><p>Pype AI is the centralized AI brain we are building for the PypeOne bundle: one system that learns from your products and from knowledge across the web, with you approving every action.</p></Reveal>
-          <Reveal delay={0.15} className="ai-cta">
-            <Link to="/ai" className="ai-btn-solid">Explore Pype AI <ArrowRight size={18} /></Link>
-            <Link to="/ai#waitlist" className="ai-btn-ghost"><span>Join the waitlist</span><i><Play size={14} fill="currentColor" /></i></Link>
-          </Reveal>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export default function Home() {
   return (
     <>
@@ -55,7 +30,7 @@ export default function Home() {
 
       <Journey />
 
-      <AiTeaser />
+      <AiSection />
 
       <section className="section">
         <div className="wrap">
